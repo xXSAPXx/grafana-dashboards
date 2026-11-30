@@ -1916,7 +1916,7 @@
             "type": "prometheus",
             "uid": "${Datasource}"
           },
-          "expr": "irate(proxysql_com_rollback_total_filtered[$__rate_interval])",
+          "expr": "irate(proxysql_com_rollback_filtered_total[$__rate_interval])",
           "instant": false,
           "interval": "",
           "legendFormat": "com_rollback_filtered",
@@ -2015,7 +2015,7 @@
             "type": "prometheus",
             "uid": "${Datasource}"
           },
-          "expr": "irate(proxysql_com_commit_cnt_filtered_totalotal[$__rate_interval])",
+          "expr": "irate(proxysql_com_commit_cnt_filtered_total[$__rate_interval])",
           "instant": false,
           "interval": "",
           "legendFormat": "com_commit_filtered",
