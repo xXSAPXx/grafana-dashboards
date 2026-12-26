@@ -39,7 +39,7 @@
     {
       "type": "stat",
       "title": "Slow statements now",
-      "description": "Statements running past their limit at the last scrape (every 10 s): SELECT 60 s, the reporting user's SELECT 300 s; DML, DDL and locking reads (SELECT ... FOR UPDATE / FOR SHARE) 5 s; other statements 60 s.",
+      "description": "Statements running past their limit at the last scrape (every 10 s): SELECT 180 s, orbit-cube-prd1's SELECT 3000 s; DML, DDL and locking reads (SELECT ... FOR UPDATE / FOR SHARE) 5 s; other statements 60 s.",
       "datasource": {
         "type": "prometheus",
         "uid": "FugqTr57z"
@@ -109,7 +109,7 @@
     {
       "type": "stat",
       "title": "Slow DQL",
-      "description": "SELECTs running past their limit now (60 s; the reporting user's 300 s). Locking reads are counted with DML.",
+      "description": "SELECTs running past their limit now (180 s; orbit-cube-prd1's 3000 s). Locking reads are counted with DML.",
       "datasource": {
         "type": "prometheus",
         "uid": "FugqTr57z"
@@ -1117,7 +1117,7 @@
     {
       "type": "table",
       "title": "Top queries in Query Analytics (open in QAN)",
-      "description": "From Query Analytics: the statements that ended in the time range, whose average run time is past its limit (SELECT 60 s, DML and DDL 5 s), by total time. Query Analytics from performance_schema has no user, so the reporting user's 300 s does not apply here: its long reports are listed too. Click a row to open it in QAN.",
+      "description": "From Query Analytics: the statements that ended in the time range, whose average run time is past its limit (SELECT 180 s, DML and DDL 5 s), by total time. Query Analytics from performance_schema has no user, so orbit-cube-prd1's 3000 s does not apply here: its SELECTs averaging over 180 s are listed too. Click a row to open it in QAN.",
       "datasource": {
         "type": "grafana-clickhouse-datasource",
         "uid": "PDEE91DDB90597936"
@@ -1131,7 +1131,7 @@
           "editorType": "sql",
           "format": 1,
           "queryType": "table",
-          "rawSql": "SELECT\n  queryid AS pmm_queryid,\n  any(fingerprint) AS Query,\n  sum(num_queries) AS Query_Count,\n  round(sum(m_query_time_sum), 2) AS Total_time_s,\n  round(sum(m_query_time_sum) / sum(m_query_time_cnt), 2) AS avg_time_s\nFROM pmm.metrics\nWHERE period_start >= $__fromTime\n  AND period_start <= $__toTime\n  AND service_name = '${service_name}'\n  AND fingerprint != 'ping'\nGROUP BY queryid\nHAVING\n  (match(lowerUTF8(any(fingerprint)), '^select\\\\s') AND avg_time_s > 60)\n  OR (match(lowerUTF8(any(fingerprint)), '^(insert|update|delete|replace)\\\\s') AND avg_time_s > 5)\n  OR (match(lowerUTF8(any(fingerprint)), '^(alter|create|drop|rename|truncate)\\\\s') AND avg_time_s > 5)\nORDER BY Total_time_s DESC\nLIMIT 25",
+          "rawSql": "SELECT\n  queryid AS pmm_queryid,\n  any(fingerprint) AS Query,\n  sum(num_queries) AS Query_Count,\n  round(sum(m_query_time_sum), 2) AS Total_time_s,\n  round(sum(m_query_time_sum) / sum(m_query_time_cnt), 2) AS avg_time_s\nFROM pmm.metrics\nWHERE period_start >= $__fromTime\n  AND period_start <= $__toTime\n  AND service_name = '${service_name}'\n  AND fingerprint != 'ping'\nGROUP BY queryid\nHAVING\n  (match(lowerUTF8(any(fingerprint)), '^select\\\\s') AND avg_time_s > 180)\n  OR (match(lowerUTF8(any(fingerprint)), '^(insert|update|delete|replace)\\\\s') AND avg_time_s > 5)\n  OR (match(lowerUTF8(any(fingerprint)), '^(alter|create|drop|rename|truncate)\\\\s') AND avg_time_s > 5)\nORDER BY Total_time_s DESC\nLIMIT 25",
           "refId": "A",
           "pluginVersion": "4.15.0",
           "meta": {
