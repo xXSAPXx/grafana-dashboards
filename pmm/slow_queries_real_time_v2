@@ -42,13 +42,13 @@
       "description": "Statements running past their limit at the last scrape (every 10 s): SELECT 180 s, orbit-cube-prd1's SELECT 3000 s; DML, DDL and locking reads (SELECT ... FOR UPDATE / FOR SHARE) 5 s; other statements 60 s.",
       "datasource": {
         "type": "prometheus",
-        "uid": "FugqTr57z"
+        "uid": "${ds_metrics}"
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "count(mysql_slow_statements_v2_SECONDS{service_name=\"$service_name\"}) or vector(0)",
@@ -112,13 +112,13 @@
       "description": "SELECTs running past their limit now (180 s; orbit-cube-prd1's 3000 s). Locking reads are counted with DML.",
       "datasource": {
         "type": "prometheus",
-        "uid": "FugqTr57z"
+        "uid": "${ds_metrics}"
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "count(mysql_slow_statements_v2_SECONDS{service_name=\"$service_name\", CLASS=\"DQL\", LOCKING=\"no\"}) or vector(0)",
@@ -182,13 +182,13 @@
       "description": "INSERT, UPDATE, DELETE, REPLACE, LOAD, DDL and SELECT ... FOR UPDATE / FOR SHARE running past 5 s now: they hold locks while they run.",
       "datasource": {
         "type": "prometheus",
-        "uid": "FugqTr57z"
+        "uid": "${ds_metrics}"
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "count(mysql_slow_statements_v2_SECONDS{service_name=\"$service_name\", CLASS=~\"DML|DDL\"} or mysql_slow_statements_v2_SECONDS{service_name=\"$service_name\", LOCKING=\"yes\"}) or vector(0)",
@@ -252,13 +252,13 @@
       "description": "How long the oldest slow statement has run, at the last scrape.",
       "datasource": {
         "type": "prometheus",
-        "uid": "FugqTr57z"
+        "uid": "${ds_metrics}"
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "max(mysql_slow_statements_v2_SECONDS{service_name=\"$service_name\"}) or vector(0)",
@@ -318,13 +318,13 @@
       "description": "Statements that have run at least 1 s and wait for a row lock or a table's metadata lock, at the last scrape.",
       "datasource": {
         "type": "prometheus",
-        "uid": "FugqTr57z"
+        "uid": "${ds_metrics}"
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "count(count by (ID) (mysql_lock_waits_v2_SECONDS{service_name=\"$service_name\"})) or vector(0)",
@@ -388,13 +388,13 @@
       "description": "How long the statement that has waited longest has waited, at the last scrape.",
       "datasource": {
         "type": "prometheus",
-        "uid": "FugqTr57z"
+        "uid": "${ds_metrics}"
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "max(mysql_lock_waits_v2_SECONDS{service_name=\"$service_name\"}) or vector(0)",
@@ -454,13 +454,13 @@
       "description": "Statements running past their limit, by class: DQL (SELECT), DML, DDL, other. The class comes from the statement's type in performance_schema, not from its text.",
       "datasource": {
         "type": "prometheus",
-        "uid": "FugqTr57z"
+        "uid": "${ds_metrics}"
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "count by (CLASS) (mysql_slow_statements_v2_SECONDS{service_name=\"$service_name\"})",
@@ -531,13 +531,13 @@
       "description": "Statements running past their limit, by the user running them.",
       "datasource": {
         "type": "prometheus",
-        "uid": "FugqTr57z"
+        "uid": "${ds_metrics}"
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "count by (USER) (mysql_slow_statements_v2_SECONDS{service_name=\"$service_name\"})",
@@ -608,13 +608,13 @@
       "description": "The slow statements running at the last scrape, longest first. Click a statement to open it in Query Analytics (by its digest; prepared statements have none while they run). A statement leaves this table when it ends: see the time range below for the ones that ended.",
       "datasource": {
         "type": "prometheus",
-        "uid": "FugqTr57z"
+        "uid": "${ds_metrics}"
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "mysql_slow_statements_v2_SECONDS{service_name=\"$service_name\"}",
@@ -864,13 +864,13 @@
       "description": "Every slow statement seen in the dashboard's time range, running or ended, with the longest time it was seen running. Click a statement to open it in Query Analytics.",
       "datasource": {
         "type": "prometheus",
-        "uid": "FugqTr57z"
+        "uid": "${ds_metrics}"
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "max_over_time(mysql_slow_statements_v2_SECONDS{service_name=\"$service_name\"}[$__range])",
@@ -1120,13 +1120,13 @@
       "description": "From Query Analytics: the statements that ended in the time range, whose average run time is past its limit (SELECT 180 s, DML and DDL 5 s), by total time. Query Analytics from performance_schema has no user, so orbit-cube-prd1's 3000 s does not apply here: its SELECTs averaging over 180 s are listed too. Click a row to open it in QAN.",
       "datasource": {
         "type": "grafana-clickhouse-datasource",
-        "uid": "PDEE91DDB90597936"
+        "uid": "${ds_clickhouse}"
       },
       "targets": [
         {
           "datasource": {
             "type": "grafana-clickhouse-datasource",
-            "uid": "PDEE91DDB90597936"
+            "uid": "${ds_clickhouse}"
           },
           "editorType": "sql",
           "format": 1,
@@ -1229,13 +1229,13 @@
       "description": "Statements waiting for a lock, by table and kind: row (InnoDB row lock) or metadata (the table's metadata lock, e.g. an ALTER TABLE and the statements queued behind it).",
       "datasource": {
         "type": "prometheus",
-        "uid": "FugqTr57z"
+        "uid": "${ds_metrics}"
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "count by (OBJECT, LOCK_KIND) (count by (ID, OBJECT, LOCK_KIND) (mysql_lock_waits_v2_SECONDS{service_name=\"$service_name\"}))",
@@ -1306,13 +1306,13 @@
       "description": "How long the statement that has waited longest has waited, by table and kind.",
       "datasource": {
         "type": "prometheus",
-        "uid": "FugqTr57z"
+        "uid": "${ds_metrics}"
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "max by (OBJECT, LOCK_KIND) (mysql_lock_waits_v2_SECONDS{service_name=\"$service_name\"})",
@@ -1383,13 +1383,13 @@
       "description": "Statements (running at least 1 s) waiting for a lock at the last scrape, longest first, with what blocks them. TABLE: for a metadata wait the locked table, for a row wait the tables the statement has open; MODE only for metadata waits. BLOCKER IS idle in transaction: the blocking session runs nothing, but its open transaction keeps the lock (BLOCKER QUERY is the last statement it ran). BLOCKER TRX: how long its transaction has been open. Metadata waits show the holder with the oldest transaction; HOLDERS is how many sessions hold a lock on the table.",
       "datasource": {
         "type": "prometheus",
-        "uid": "FugqTr57z"
+        "uid": "${ds_metrics}"
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "mysql_lock_waits_v2_SECONDS{service_name=\"$service_name\"} * 1",
@@ -1402,7 +1402,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "mysql_lock_waits_v2_BLOCKER_TRX_SECONDS{service_name=\"$service_name\"} * 1",
@@ -1415,7 +1415,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "mysql_lock_waits_v2_BLOCKERS{service_name=\"$service_name\"} * 1",
@@ -1740,13 +1740,13 @@
       "description": "Every lock wait seen in the dashboard's time range, with the longest time it was seen waiting and its blocker's oldest transaction age.",
       "datasource": {
         "type": "prometheus",
-        "uid": "FugqTr57z"
+        "uid": "${ds_metrics}"
       },
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "max_over_time(mysql_lock_waits_v2_SECONDS{service_name=\"$service_name\"}[$__range]) * 1",
@@ -1759,7 +1759,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "max_over_time(mysql_lock_waits_v2_BLOCKER_TRX_SECONDS{service_name=\"$service_name\"}[$__range]) * 1",
@@ -1772,7 +1772,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "FugqTr57z"
+            "uid": "${ds_metrics}"
           },
           "editorMode": "code",
           "expr": "max_over_time(mysql_lock_waits_v2_BLOCKERS{service_name=\"$service_name\"}[$__range]) * 1",
@@ -2095,12 +2095,34 @@
   "templating": {
     "list": [
       {
+        "current": {},
+        "includeAll": false,
+        "label": "Metrics source",
+        "name": "ds_metrics",
+        "options": [],
+        "query": "prometheus",
+        "refresh": 1,
+        "regex": "",
+        "type": "datasource"
+      },
+      {
+        "current": {},
+        "includeAll": false,
+        "label": "QAN source",
+        "name": "ds_clickhouse",
+        "options": [],
+        "query": "grafana-clickhouse-datasource",
+        "refresh": 1,
+        "regex": "",
+        "type": "datasource"
+      },
+      {
         "name": "service_name",
         "label": "Service Name",
         "type": "query",
         "datasource": {
           "type": "prometheus",
-          "uid": "FugqTr57z"
+          "uid": "${ds_metrics}"
         },
         "definition": "label_values({__name__=~\"mysql_slow_statements_v2_SECONDS|mysql_lock_waits_v2_SECONDS\"},service_name)",
         "query": {
